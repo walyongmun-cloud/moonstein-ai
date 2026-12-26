@@ -393,7 +393,7 @@ footer a:hover{color:#fff}
     var el = $('ecPageAbility'); if (!el) return;
     var a = state.ability;
     if (!a || a.overallScore == null) { el.hidden = true; return; }
-    var rl = a.realLife || '';
+    var rl = String(a.realLife || '').replace(/^\s*실생활\s*/, '');   // 요약이 이미 '실생활 12문항…'으로 시작해 '실생활 실생활' 중복되던 것 정리
     el.hidden = false;
     el.innerHTML = '📊 실시간 AI 능력 평가 <b>' + Number(a.overallScore).toFixed(1) + '점 · ' + esc(a.grade || '측정중') + '</b><span>실측 영역 ' + Number(a.measuredAreas || 0) + '/' + Number(a.totalAreas || 6) + ' · 실생활 ' + esc(rl) + '</span>';
   }
