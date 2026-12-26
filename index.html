@@ -94,6 +94,29 @@ footer{border-top:1px solid rgba(139,92,255,.16);padding:28px 0 40px;color:var(-
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 footer a{color:#cbd0f2;text-decoration:none;margin-right:14px}
 footer a:hover{color:#fff}
+
+/* ---- 🕒 실시간 상태판 (스마트 관문) ---- */
+.board{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:14px;overflow:hidden}
+.board-clock{text-align:center}
+.board-time{font-size:clamp(24px,4.6vw,40px);font-weight:900;letter-spacing:.02em;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#fff,var(--cyan) 55%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.board-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.board-meta .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(139,92,255,.12);color:#e5e0ff}
+.board-meta .pill.on{border-color:rgba(182,255,92,.5);background:rgba(182,255,92,.12);color:#dcffb8}
+.board-meta .pill.off{border-color:rgba(255,95,109,.55);background:rgba(255,95,109,.14);color:#ffd0d5}
+.board-sub{font-size:12.5px;color:var(--muted);margin-top:6px}
+.board-nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.node-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.node-row .dot{width:10px;height:10px;border-radius:50%;background:#8b93b5;flex:0 0 auto}
+.node-row .dot.on{background:#7eea6f;box-shadow:0 0 8px #7eea6f}.node-row .dot.warn{background:#ffd166;box-shadow:0 0 8px #ffd166}
+.node-row .dot.off{background:#ff5f6d}.node-row .dot.info{background:#4de3ff}.node-row .dot.muted{background:#59617f}
+.node-row b{font-size:14px}.node-row .node-status{font-size:12px;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.node-row .node-url{font-size:11px;color:var(--muted);opacity:.8;overflow-wrap:anywhere}
+.board-ability{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700;color:#dfe4ff}
+.board-ability b{font-size:19px;font-weight:900;color:#fff}
+.board-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.auto-go{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-weight:700}
+.board-note{font-size:11.5px;color:var(--muted);text-align:center;overflow-wrap:anywhere}
+@media (max-width:640px){.board{padding:14px 12px}.board-nodes{grid-template-columns:1fr}.board-actions .btn{width:100%}}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.card.wide{grid-column:span 2}.hero-stats{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){nav.top-nav a:not(.top-cta){display:none}.hero{padding:56px 0 40px}.grid{grid-template-columns:1fr}.card.wide{grid-column:span 1}.sec-list{grid-template-columns:1fr}.btn{width:100%;justify-content:center}.cta{flex-direction:column}.final{padding:34px 18px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -101,16 +124,16 @@ footer a:hover{color:#fff}
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
-<div class="notice-bar" role="note">📡 본체 서비스(ensteinclub.onrender.com)는 무료 대역폭 리셋 후 재개 예정 (2027년 1월 1일 오전 9시경)입니다. 아래 시작하기·가이드북·게스트 링크는 서비스 재개 후 정상 연결됩니다.</div>
+<div class="notice-bar" role="note">📡 본체 서비스는 지금 <b>Railway</b>에서 운영 중이며, 원래 주소(ensteinclub.onrender.com)는 무료 대역폭 리셋 후 재개 예정(2027년 1월 1일 오전 9시경)입니다. 아래 <a href="#live-status">실시간 상태판</a>이 실제 헬스 프로브로 살아 있는 서버를 자동 선택합니다.</div>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="https://ensteinclub.onrender.com" aria-label="ENSTEINCLUB 홈으로"><img src="logo-emblem.png" alt="ENSTEINCLUB 로고" width="32" height="32"><b>ENSTEINCLUB</b></a>
+    <a class="brand" href="https://ensteinclub-production.up.railway.app" data-ec-live-link aria-label="ENSTEINCLUB 홈으로"><img src="logo-emblem.png" alt="ENSTEINCLUB 로고" width="32" height="32"><b>ENSTEINCLUB</b></a>
     <nav class="top-nav" aria-label="페이지 이동">
       <a href="#about">소개</a>
       <a href="#features">기능</a>
       <a href="#security">보안</a>
-      <a href="https://ensteinclub.onrender.com/guide.html">가이드북</a>
-      <a class="top-cta" href="https://ensteinclub.onrender.com">바로 시작하기 →</a>
+      <a href="https://ensteinclub-production.up.railway.app/guide.html" data-ec-live-link>가이드북</a>
+      <a class="top-cta" href="https://ensteinclub-production.up.railway.app" data-ec-live-link>바로 시작하기 →</a>
     </nav>
   </div>
 </header>
@@ -121,15 +144,37 @@ footer a:hover{color:#fff}
     <p class="tagline">여러 AI가 합체해 스스로 배우는 웹 AI 플랫폼</p>
     <p class="lead">MOONSTEIN AI(문스타인 AI)는 ENSTEINCLUB에서 만나는 합체 AI입니다. AI 합체 채팅, 핸즈프리 음성 통화, 웹 3D 게임 팩토리(KBO 3D 야구 · 우주 슈팅 · 러너 · 서바이버), WebGPU로 내 GPU를 나눠 주는 분산 학습, 그리고 1초에 두 번 스스로 배우는 자가학습 신경망까지 브라우저에서 바로 체험해 보세요.</p>
     <div class="cta">
-      <a class="btn primary" href="https://ensteinclub.onrender.com">🚀 ENSTEINCLUB 시작하기</a>
-      <a class="btn ghost" href="https://ensteinclub.onrender.com/guest.html">👀 게스트로 구경하기</a>
-      <a class="btn gold" href="https://ensteinclub.onrender.com/guide.html">📖 가이드북</a>
+      <a class="btn primary" href="https://ensteinclub-production.up.railway.app" data-ec-live-link>🚀 ENSTEINCLUB 시작하기</a>
+      <a class="btn ghost" href="https://ensteinclub-production.up.railway.app/guest.html" data-ec-live-link>👀 게스트로 구경하기</a>
+      <a class="btn gold" href="https://ensteinclub-production.up.railway.app/guide.html" data-ec-live-link>📖 가이드북</a>
     </div>
     <div class="hero-stats">
       <div class="stat"><b>7</b><span>핵심 기능</span></div>
       <div class="stat"><b>14종</b><span>피클 합체 AI</span></div>
       <div class="stat"><b>1초 2회</b><span>자가학습</span></div>
       <div class="stat"><b>WebGPU</b><span>내 GPU 나눠 주기</span></div>
+    </div>
+  </section>
+
+  <section id="live-status" class="block">
+    <div class="wrap">
+      <h2 class="sec">🕒 안 멈추는 <em>실시간 상태판</em></h2>
+      <p class="sub">GitHub Pages는 절대 잠들지 않는 관문입니다 — 매초 흐르는 KST 시계와, 실제 /api/health 프로브로 확인한 살아 있는 본체 서버(Railway·Render)를 한눈에 보고 바로 입장하세요. 가짜 상태 표시는 없습니다.</p>
+      <div class="board" id="ecBoard">
+        <div class="board-clock">
+          <div class="board-time" id="ecPageClock">----</div>
+          <div class="board-meta"><span class="pill" id="ecPageAge">ENSTEINCLUB D+--일</span><span class="pill" id="ecPageSync">🟡 서버 확인 중…</span></div>
+          <div class="board-sub" id="ecPageClockSub">서버가 모두 잠들어도 이 시계는 KST 절대 시각 기준으로 계속 흐릅니다.</div>
+        </div>
+        <div class="board-nodes" id="ecPageNodes"><div class="node-row"><span class="dot"></span><b>Railway 본체</b><span class="node-status">확인 중…</span></div></div>
+        <div class="board-ability" id="ecPageAbility" hidden></div>
+        <div class="board-actions">
+          <a class="btn primary" id="ecPageEnterBtn" href="https://ensteinclub-production.up.railway.app/app.html" data-ec-live-link>🚀 지금 바로 입장 <span id="ecPageEnterWhere">(Railway)</span></a>
+          <button class="btn ghost" type="button" id="ecPageRefreshBtn">🔄 상태 새로고침</button>
+          <label class="auto-go"><input type="checkbox" id="ecPageAutoGo" checked> 주소 뒤에 ?go=1 을 붙여 들어오면 살아 있는 최우선 서버로 자동 접속</label>
+        </div>
+        <div class="board-note" id="ecPageNote">실제 /api/health · /api/clock · /api/ai/ability-live 프로브 결과만 표시합니다 · 미연결(unconfigured) 노드는 정직하게 "미연결"로 표시합니다.</div>
+      </div>
     </div>
   </section>
 
@@ -251,7 +296,7 @@ footer a:hover{color:#fff}
         </div>
         <div class="faq-item">
           <h3>어떻게 시작하나요?</h3>
-          <p>아래 <a href="https://ensteinclub.onrender.com">ENSTEINCLUB 바로가기</a>에서 시작하기를 누르거나, <a href="https://ensteinclub.onrender.com/guest.html">게스트로 구경하기</a>로 먼저 둘러볼 수 있습니다. 처음이라면 <a href="https://ensteinclub.onrender.com/guide.html">가이드북</a>을 읽어 보세요.</p>
+          <p>아래 <a href="https://ensteinclub-production.up.railway.app" data-ec-live-link>ENSTEINCLUB 바로가기</a>에서 시작하기를 누르거나, <a href="https://ensteinclub-production.up.railway.app/guest.html" data-ec-live-link>게스트로 구경하기</a>로 먼저 둘러볼 수 있습니다. 처음이라면 <a href="https://ensteinclub-production.up.railway.app/guide.html" data-ec-live-link>가이드북</a>을 읽어 보세요.</p>
         </div>
       </div>
     </div>
@@ -262,8 +307,8 @@ footer a:hover{color:#fff}
       <h2>지금 ENSTEINCLUB에서 MOONSTEIN AI를 만나보세요</h2>
       <p>웹 3D 게임 · 자가학습 신경망 · WebGPU 분산 학습이 기다리고 있습니다.</p>
       <div class="cta">
-        <a class="btn primary" href="https://ensteinclub.onrender.com">🚀 ENSTEINCLUB 바로가기</a>
-        <a class="btn ghost" href="https://ensteinclub.onrender.com/guest.html">👀 게스트로 구경하기</a>
+        <a class="btn primary" href="https://ensteinclub-production.up.railway.app" data-ec-live-link>🚀 ENSTEINCLUB 바로가기</a>
+        <a class="btn ghost" href="https://ensteinclub-production.up.railway.app/guest.html" data-ec-live-link>👀 게스트로 구경하기</a>
       </div>
     </section>
   </div>
@@ -272,9 +317,156 @@ footer a:hover{color:#fff}
   <div class="wrap foot-in">
     <div>© ENSTEINCLUB(아인슈타인클럽) · MOONSTEIN AI — 괴짜들의 비밀 기지 · 관리자 IQ 147</div>
     <div>
-      <a href="https://ensteinclub.onrender.com">홈</a><a href="https://ensteinclub.onrender.com/guide.html">가이드북</a><a href="https://ensteinclub.onrender.com/guest.html">게스트</a><a href="https://ensteinclub.onrender.com/login.html">로그인</a><a href="sitemap.xml">사이트맵</a><a href="robots.txt">robots.txt</a>
+      <a href="https://ensteinclub-production.up.railway.app" data-ec-live-link>홈</a><a href="https://ensteinclub-production.up.railway.app/guide.html" data-ec-live-link>가이드북</a><a href="https://ensteinclub-production.up.railway.app/guest.html" data-ec-live-link>게스트</a><a href="https://ensteinclub-production.up.railway.app/login.html" data-ec-live-link>로그인</a><a href="sitemap.xml">사이트맵</a><a href="robots.txt">robots.txt</a>
     </div>
   </div>
 </footer>
+
+<script>
+/* 🕒 GitHub Pages 스마트 관문 — 절대 안 잠드는 실시간 상태판 (실제 프로브만 · 가짜 상태 0)
+   - 매초 KST 시계(서버 /api/clock 동기화, 실패해도 로컬 Date.now 로 계속 흐름) + ENSTEINCLUB D+N일
+   - Railway/Render(/api/health) 실제 핑 → 살아 있는 서버 자동 선택 + 입장 링크 자동 업데이트
+   - ?go=1 & 자동 접속 체크 시 살아 있는 최우선 서버로 자동 이동 */
+(function () {
+  'use strict';
+  var CANDIDATES = [
+    { id: 'railway-main', name: 'Railway 본체', provider: 'railway', base: 'https://ensteinclub-production.up.railway.app', role: 'primary' },
+    { id: 'render-backup', name: 'Render 백업', provider: 'render', base: 'https://ensteinclub.onrender.com', role: 'standby' }
+  ];
+  var CACHE_KEY = 'ec_portal_clock_v1';
+  var STORE_AUTO = 'ec_portal_autogo';
+  var PROBE_TIMEOUT_MS = 4000;
+  var state = { offsetMs: 0, synced: false, siteAgeDays: null, nodes: [], alive: null, mesh: null, checkedAt: 0, clockFrom: null, ability: null };
+  var $ = function (id) { return document.getElementById(id); };
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function kst(ms) { var d = new Date(Number(ms) + 9 * 3600 * 1000); return { date: d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()), time: pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ':' + pad2(d.getUTCSeconds()), weekday: ['일', '월', '화', '수', '목', '금', '토'][d.getUTCDay()] + '요일' }; }
+  function now() { return Date.now() + state.offsetMs; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function loadCache() { try { var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); if (c && Number.isFinite(Number(c.offsetMs))) { state.offsetMs = Number(c.offsetMs); state.synced = true; state.siteAgeDays = c.siteAgeDays != null ? c.siteAgeDays : null; } } catch (e) { /* 무시 */ } }
+  function saveCache() { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ offsetMs: state.offsetMs, siteAgeDays: state.siteAgeDays, at: Date.now() })); } catch (e) { /* 무시 */ } }
+  function fetchJson(url, ms) {
+    var ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ac ? setTimeout(function () { try { ac.abort(); } catch (e) { /* 무시 */ } }, ms || PROBE_TIMEOUT_MS) : null;
+    return fetch(url, { method: 'GET', mode: 'cors', cache: 'no-store', signal: ac ? ac.signal : undefined, headers: { Accept: 'application/json' } })
+      .then(function (r) { if (timer) clearTimeout(timer); return r.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) { /* 무시 */ } return { ok: r.ok, status: r.status, json: j }; }); })
+      .catch(function (e) { if (timer) clearTimeout(timer); return { ok: false, status: 0, json: null, error: String((e && e.name === 'AbortError') ? '타임아웃' : ((e && e.message) || e)) }; });
+  }
+  function displayBase(url) { return String(url || '').replace(/^https?:\/\//, '').replace(/\/+$/, ''); }
+  function providerLabel(p) { return ({ railway: 'Railway', render: 'Render', northflank: 'Northflank', 'home-tunnel': '홈 데스크톱', 'github-pages': 'Pages', local: '로컬' })[p] || (p || '알 수 없음'); }
+  function statusMeta(n) {
+    if (n.status === 'up') return { dot: 'on', label: '🟢 정상', extra: (n.httpStatus != null ? ' · HTTP ' + n.httpStatus : '') + (n.latencyMs != null ? ' · ' + n.latencyMs + 'ms' : '') };
+    if (n.status === 'suspended') return { dot: 'warn', label: '🟡 503 휴면(리셋 대기)', extra: (n.httpStatus != null ? ' · HTTP ' + n.httpStatus : '') };
+    if (n.status === 'unconfigured') return { dot: 'muted', label: '🟠 미연결 (설정 대기)', extra: '' };
+    if (n.status === 'portal') return { dot: 'info', label: '🔵 정적 관문', extra: '' };
+    return { dot: 'off', label: '🔴 응답 없음', extra: n.detail ? ' · ' + n.detail : '' };
+  }
+  function updateLinks(base, label) {
+    var links = document.querySelectorAll('a[data-ec-live-link]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i]; var href = a.getAttribute('href') || '';
+      var path = href.replace(/^https?:\/\/[^\/]+/, '');
+      a.setAttribute('href', base + (path || '/'));
+    }
+    var w = $('ecPageEnterWhere'); if (w) w.textContent = '(' + label + ')';
+  }
+  function paintNodes() {
+    var host = $('ecPageNodes'); if (!host) return;
+    var list = state.nodes && state.nodes.length ? state.nodes : CANDIDATES.map(function (c) { return { id: c.id, name: c.name, provider: c.provider, url: c.base, status: 'unknown', httpStatus: null, latencyMs: null }; });
+    host.innerHTML = list.map(function (n) {
+      var m = statusMeta(n);
+      return '<div class="node-row" data-node="' + esc(n.id) + '" data-status="' + esc(n.status || '') + '"><span class="dot ' + m.dot + '"></span><b>' + esc(n.name || n.id) + '</b><span class="node-status">' + esc(m.label + (m.extra || '')) + '</span>' + (n.url ? '<span class="node-url">' + esc(displayBase(n.url)) + '</span>' : '') + '</div>';
+    }).join('');
+  }
+  function paintClock() {
+    var k = kst(now());
+    var el = $('ecPageClock'); if (el) el.textContent = k.date + ' (' + k.weekday + ') ' + k.time + ' KST';
+    var age = $('ecPageAge'); if (age) age.textContent = 'ENSTEINCLUB ' + (state.siteAgeDays != null ? 'D+' + state.siteAgeDays + '일' : 'D+--일');
+    var sync = $('ecPageSync');
+    if (sync) {
+      if (state.alive) { sync.textContent = '🟢 ' + providerLabel(state.alive.provider) + ' 생존 확인' + (state.clockFrom ? ' · 시계 동기화 OK' : ''); sync.className = 'pill on'; }
+      else if (state.checkedAt) { sync.textContent = state.synced ? '🔴 서버 오프라인·시계는 계속' : '🟡 서버 확인 중…'; sync.className = 'pill off'; }
+    }
+    var sub = $('ecPageClockSub');
+    if (sub && state.checkedAt) sub.textContent = state.synced ? ('서버 KST 시계와 동기화됨 (오프셋 ' + Math.round(state.offsetMs) + 'ms) · 마지막 확인 ' + new Date(state.checkedAt).toLocaleTimeString('ko-KR') + ' · ' + (state.alive ? '살아 있는 서버: ' + providerLabel(state.alive.provider) : '모든 본체 서버 응답 없음 — 시계는 로컬 절대 시각으로 계속 흐릅니다')) : '서버 시계와 아직 동기화 전 — 로컬 KST 절대 시각으로 계속 흐르고 있어요.';
+  }
+  function paintAbility() {
+    var el = $('ecPageAbility'); if (!el) return;
+    var a = state.ability;
+    if (!a || a.overallScore == null) { el.hidden = true; return; }
+    var rl = a.realLife || '';
+    el.hidden = false;
+    el.innerHTML = '📊 실시간 AI 능력 평가 <b>' + Number(a.overallScore).toFixed(1) + '점 · ' + esc(a.grade || '측정중') + '</b><span>실측 영역 ' + Number(a.measuredAreas || 0) + '/' + Number(a.totalAreas || 6) + ' · 실생활 ' + esc(rl) + '</span>';
+  }
+  function pickAlive(nodes) {
+    var up = nodes.filter(function (n) { return n && n.status === 'up' && n.url; });
+    if (!up.length) return null;
+    up.sort(function (a, b) { return (a.role === 'primary' ? 0 : 1) - (b.role === 'primary' ? 0 : 1) || (Number(a.latencyMs) || 9e9) - (Number(b.latencyMs) || 9e9); });
+    return up[0];
+  }
+  function probeAll() {
+    // 1) 먼저 Railway /api/mesh/status(전체 노드 레지스트리) 시도 → 2) 안 되면 후보별 /api/clock 직접 프로브
+    return fetchJson(CANDIDATES[0].base + '/api/mesh/status', PROBE_TIMEOUT_MS).then(function (ms) {
+      if (ms.ok && ms.json && ms.json.ok && Array.isArray(ms.json.nodes)) {
+        var nodes = ms.json.nodes.map(function (n) { return { id: n.id, name: n.name, provider: n.provider, role: n.role, url: n.url, status: n.status, httpStatus: n.httpStatus, latencyMs: n.latencyMs, detail: n.detail }; });
+        state.mesh = ms.json;
+        return { nodes: nodes };
+      }
+      return Promise.all(CANDIDATES.map(function (c) {
+        return fetchJson(c.base + '/api/clock', PROBE_TIMEOUT_MS).then(function (r) {
+          var st = r.ok && r.json && r.json.ok ? 'up' : (r.status === 503 ? 'suspended' : 'down');
+          return { id: c.id, name: c.name, provider: c.provider, role: c.role, url: c.base, status: st, httpStatus: r.status || null, latencyMs: null, _clock: r };
+        });
+      })).then(function (nodes) { return { nodes: nodes }; });
+    });
+  }
+  function refresh() {
+    var t0 = Date.now();
+    return probeAll().then(function (res) {
+      state.nodes = res.nodes; state.checkedAt = Date.now();
+      var alive = pickAlive(state.nodes);
+      state.alive = alive;
+      if (!alive) { paintNodes(); paintClock(); return null; }
+      updateLinks(alive.url, providerLabel(alive.provider));
+      var clickUrl = alive.url.replace(/^https?:\/\//, '') + '/api/clock';
+      return fetchJson(alive.url.replace(/\/+$/, '') + '/api/clock', PROBE_TIMEOUT_MS).then(function (r) {
+        var t1 = Date.now();
+        if (r.ok && r.json && r.json.ok && Number.isFinite(Number(r.json.serverEpochMs))) {
+          state.offsetMs = Number(r.json.serverEpochMs) - (t0 + t1) / 2; state.synced = true; state.siteAgeDays = Number.isFinite(Number(r.json.siteAgeDays)) ? Number(r.json.siteAgeDays) : state.siteAgeDays; state.clockFrom = alive.url; saveCache();
+        }
+        return fetchJson(alive.url.replace(/\/+$/, '') + '/api/ai/ability-live', PROBE_TIMEOUT_MS);
+      }).then(function (ab) {
+        if (ab.ok && ab.json && ab.json.ok) {
+          var rlArea = ab.json.areas && ab.json.areas.reallife;
+          state.ability = { overallScore: ab.json.overallScore, grade: ab.json.grade, measuredAreas: ab.json.measuredAreas, totalAreas: ab.json.totalAreas, realLife: rlArea && rlArea.summary ? rlArea.summary : '' };
+        }
+        paintNodes(); paintClock(); paintAbility();
+        return alive;
+      });
+    }).catch(function () { state.checkedAt = Date.now(); paintNodes(); paintClock(); });
+  }
+  function maybeAutoGo() {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('go') !== '1') return;
+      var box = $('ecPageAutoGo'); var on = true; try { var v = localStorage.getItem(STORE_AUTO); if (v === '0') on = false; } catch (e) { /* 무시 */ }
+      if (box) { box.checked = on; }
+      if (!on) return;
+      refresh().then(function (alive) { if (alive && alive.url) { try { location.replace(alive.url.replace(/\/+$/, '') + '/'); } catch (e) { location.href = alive.url; } } });
+    } catch (e) { /* 무시 */ }
+  }
+  function init() {
+    loadCache(); paintClock(); paintNodes();
+    var box = $('ecPageAutoGo');
+    if (box) { try { if (localStorage.getItem(STORE_AUTO) === '0') box.checked = false; } catch (e) { /* 무시 */ } box.addEventListener('change', function () { try { localStorage.setItem(STORE_AUTO, box.checked ? '1' : '0'); } catch (e) { /* 무시 */ } }); }
+    var rb = $('ecPageRefreshBtn'); if (rb) rb.addEventListener('click', function () { rb.disabled = true; refresh().then(function () { rb.disabled = false; }); });
+    setInterval(paintClock, 1000);
+    refresh();
+    setInterval(refresh, 15000);
+    maybeAutoGo();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.EC_PORTAL = { getState: function () { return { offsetMs: state.offsetMs, synced: state.synced, siteAgeDays: state.siteAgeDays, alive: state.alive, nodes: state.nodes.map(function (n) { return { id: n.id, status: n.status, httpStatus: n.httpStatus, latencyMs: n.latencyMs }; }), ability: state.ability, checkedAt: state.checkedAt }; }, refresh: refresh };
+})();
+</script>
 </body>
 </html>
